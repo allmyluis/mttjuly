@@ -1,0 +1,72 @@
+An FE College in North London has just conducted an exam for its students. The data below represents the scores for the students. Using the Python programming language, implement the following tasks.
+1)	Find the average score
+2)	Find the total number of scores
+3)	Find the highest score in the list
+4)	Find the lowest score in the list
+5)	How many students scored below 50?
+6)	How many students scored above 50?
+7)	How many students scored above 90?
+8)	 If a student scored below 40, the student failed, how many students failed the exam?
+9)	 How many students passed the exam?
+10)	 Count the number of students that scored below 50, above 50, above 90.
+11)	 How many students scored a certain grade? For example, 50?
+There are many ways to do this in Python. However, as this is about data analysis, an easy way to do it would be to use the python statistics module.
+
+67, 86, 90, 97, 93, 59, 49, 85, 72, 90, 61, 58, 91, 73, 67,99, 38, 87, 94, 58, 27, 90, 68, 29, 49, 62, 68, 92, 55, 71, 60, 62, 70, 39, 59, 48, 44, 72, 42, 39, 36, 50, 80, 88, 23, 78, 63, 73, 66, 82, 71, 67, 45, 54, 39, 82, 72, 81, 28, 29, 92, 65, 69, 52, 73, 53, 67, 29, 30, 61, 52, 38, 48, 45, 29, 67, 77, 38, 63, 51, 59, 93, 39, 45, 72, 78, 69, 62, 82, 77, 83, 94, 73, 84, 68, 44, 51, 73, 93, 66, 47, 81, 56, 44, 39, 74, 82, 39, 82, 49, 48, 72, 59, 49, 64, 67, 90, 72, 62, 65, 66, 26, 48, 49, 73, 77, 81, 89, 56, 49, 72, 49, 55, 28, 94, 49, 48, 90, 33, 55, 74, 70,52, 62, 44, 61, 80, 48, 29, 33, 27, 53, 45, 47, 73, 75, 28, 83, 26, 56, 38, 29, 88, 42, 62, 47, 88, 35, 56, 74, 87, 59, 60, 29, 40, 42, 67, 42, 56, 41, 48, 69, 59, 38, 66, 72, 58, 29, 48, 58, 35, 28, 66, 67, 47, 39, 52, 38, 62, 37, 83, 56, 62, 24, 83, 53, 63, 47, 74, 37, 59, 90, 53, 77, 53, 49, 49, 52, 52, 63, 58, 66, 52, 47, 55, 69, 74, 46, 73, 57, 46, 47, 37, 67, 62, 80, 28, 46, 66, 45, 68, 53, 36, 78, 53, 45, 36, 37, 67, 38, 46, 59, 50, 44, 21, 78, 45, 58, 63, 49, 54, 48, 62, 33, 75, 53, 56, 68, 46, 63, 39, 46, 48, 73, 55, 68, 85, 63, 66, 58, 54, 55, 73, 73, 68, 47, 77, 46, 48, 53, 74, 57, 73, 63, 55, 58, 53, 72, 36, 66, 47, 84, 52, 57, 47, 84, 51, 63, 63, 46, 85, 55, 57, 56, 47, 46, 25, 73, 46, 55, 78, 46, 35, 58, 56, 67, 48, 57, 63, 48, 67, 48, 57, 49, 68, 64, 78, 85, 69, 76, 49, 58, 74, 63, 64, 45, 58, 81, 71, 63, 63, 88, 56, 85, 63, 43, 54, 74, 63, 44, 48, 56, 67, 57, 73, 58, 84, 53, 58, 62, 51, 80, 46, 56, 52, 47, 84, 52, 47, 42, 56, 83, 71, 36, 62, 50, 52, 49, 77, 52, 38, 60, 68, 61, 55, 66, 33, 53, 58, 47, 62, 55, 66, 35, 77, 32, 88, 63
+
+
+
+
+
+
+
+------------------------------------------------------------The code--------------------------------------------------------------------------------
+
+
+
+import statistics as st
+
+# An FE College in North London has just conducted an exam for its students.
+# Using the Python Statistics module, implement the tasks in the brief.
+grades = [67, 86, 90, 97, 93, 59, 49, 85, 72, 90, 61, 58, 91, 73, 67,99, 38, 87, 94, 58, 27, 90, 68, 29, 49, 62, 68, 92, 55, 71, 60, 62, 70, 39, 59, 48, 44, 72, 42, 39, 36, 50, 80, 88, 23, 78, 63, 73, 66, 82, 71, 67, 45, 54, 39, 82, 72, 81, 28, 29, 92, 65, 69, 52, 73, 53, 67, 29, 30, 61, 52, 38, 48, 45, 29, 67, 77, 38, 63, 51, 59, 93, 39, 45, 72, 78, 69, 62, 82, 77, 83, 94, 73, 84, 68, 44, 51, 73, 93, 66, 47, 81, 56, 44, 39, 74, 82, 39, 82, 49, 48, 72, 59, 49, 64, 67, 90, 72, 62, 65, 66, 26, 48, 49, 73, 77, 81, 89, 56, 49, 72, 49, 55, 28, 94, 49, 48, 90, 33, 55, 74, 70,52, 62, 44, 61, 80, 48, 29, 33, 27, 53, 45, 47, 73, 75, 28, 83, 26, 56, 38, 29, 88, 42, 62, 47, 88, 35, 56, 74, 87, 59, 60, 29, 40, 42, 67, 42, 56, 41, 48, 69, 59, 38, 66, 72, 58, 29, 48, 58, 35, 28, 66, 67, 47, 39, 52, 38, 62, 37, 83, 56, 62, 24, 83, 53, 63, 47, 74, 37, 59, 90, 53, 77, 53, 49, 49, 52, 52, 63, 58, 66, 52, 47, 55, 69, 74, 46, 73, 57, 46, 47, 37, 67, 62, 80, 28, 46, 66, 45, 68, 53, 36, 78, 53, 45, 36, 37, 67, 38, 46, 59, 50, 44, 21, 78, 45, 58, 63, 49, 54, 48, 62, 33, 75, 53, 56, 68, 46, 63, 39, 46, 48, 73, 55, 68, 85, 63, 66, 58, 54, 55, 73, 73, 68, 47, 77, 46, 48, 53, 74, 57, 73, 63, 55, 58, 53, 72, 36, 66, 47, 84, 52, 57, 47, 84, 51, 63, 63, 46, 85, 55, 57, 56, 47, 46, 25, 73, 46, 55, 78, 46, 35, 58, 56, 67, 48, 57, 63, 48, 67, 48, 57, 49, 68, 64, 78, 85, 69, 76, 49, 58, 74, 63, 64, 45, 58, 81, 71, 63, 63, 88, 56, 85, 63, 43, 54, 74, 63, 44, 48, 56, 67, 57, 73, 58, 84, 53, 58, 62, 51, 80, 46, 56, 52, 47, 84, 52, 47, 42, 56, 83, 71, 36, 62, 50, 52, 49, 77, 52, 38, 60, 68, 61, 55, 66, 33, 53, 58, 47, 62, 55, 66, 35, 77, 32, 88, 63]
+
+# Task 1: 1)    Find the average score
+print(st.mean(grades)) #This will print out the result with trailing number
+print(round(st.mean(grades))) # This will round the result up to an intger number
+
+# Task 2: Find the total number of scores. That is, how many students did the exam?
+print("The number of scores is: ", len(grades))
+
+# Task 3) Find the highest grade in the list. We can do this with the max() function
+print(max(grades))
+
+# Task 4:) Find the lowest score in the list. That is, the student that scored the list grade. We can do this with the min() function
+print(min(grades))
+
+# Task 5:)  Find all the scores that are below 50
+filter_below_fifty = [scored for scored in grades if scored < 50]
+print(filter_below_fifty)
+
+# Task 6:)  Find all the scores that are above 50
+filter_above_fifty = [scored for scored in grades if scored > 50]
+print(filter_above_fifty)
+
+# Task 7: ) How many students scored above 90?
+filter_above_ninety = [scored for scored in grades if scored >= 90]
+print("Grades above 90 are : ", filter_above_ninety) # This will print out all the grades for 90 and above
+print("Grades above 90 are : ", len(filter_above_ninety)) # This will count all the grades for 90and above
+
+# Task 8:) If a student scored below 40, the student failed, how many students failed the exam?
+filter_failed = [scored for scored in grades if scored < 40]
+print(filter_failed) # This will print out the list of students that failed the exam
+print("The number of students that failed is: ", len(filter_failed)) # This will print out the number of students that failed the exam
+
+# Task 9: How many students pased the exam?
+filter_passed_exam = [scored for scored in grades if scored > 50]
+print(filter_passed_exam)
+
+# Task 10: Count the number of students that scored below 50, above 50, above 90.
+
+# Task 11: How many students scored a certain grade? For example, 50?
+print(grades.count(50))
+
